@@ -89,9 +89,9 @@ describe('US-18 — bundled audio files', () => {
   const cuts: Record<string, { ayahs: { start: number; end: number }[] }> = JSON.parse(
     fs.readFileSync(path.join(ROOT, 'scripts', 'ayah-cuts.json'), 'utf8')
   ).surahs;
-  // Constant 64 kbps, so 8000 bytes are one second.
+  // Constant 48 kbps, so 6000 bytes are one second.
   const seconds = (key: string) =>
-    fs.statSync(path.join(ROOT, 'assets', 'audio', `${key}.mp3`)).size / 8000;
+    fs.statSync(path.join(ROOT, 'assets', 'audio', `${key}.mp3`)).size / 6000;
 
   test.each(getSurahs().map((s) => [s.id, s.ayahCount] as const))(
     '%s: every track is its recitation plus the right silence',

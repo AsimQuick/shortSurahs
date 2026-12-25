@@ -34,7 +34,7 @@
 
 | ID | Story | Status | Notes |
 |----|-------|--------|-------|
-| US-18 | New-ayah tracks and audio repair | `review` | 88 new tracks (210 in all); all ayah audio rebuilt with shorter silence, repaired faults and restored treble; needs a listening check by the owner |
+| US-18 | New-ayah tracks and audio repair | `review` | 88 new tracks (210 in all); all ayah audio rebuilt with shorter silence, repaired faults and matched loudness; needs a listening check by the owner |
 
 ### Sprint 7 Story Summary
 
