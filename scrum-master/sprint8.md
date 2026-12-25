@@ -6,6 +6,7 @@
 **Phase:** review
 **Last Updated:** 2026-12-25
 **Stories:** US-18
+**Release:** 1.2.0
 
 ---
 
