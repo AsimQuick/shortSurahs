@@ -4,7 +4,7 @@
  *              Verifies:
  *              - data/surahs.json contains exactly 17 surahs with V2 schema
  *              - Surah ordering matches Quran order (1, 99, 100, ..., 114)
- *              - getTracksForSurah() returns totalTracks (ayahCount + 1 intro)
+ *              - getTracksForSurah() returns totalTracks (ayahCount x 2, US-18)
  *              - First track has isIntro: true, all others isIntro: false
  *              - V2 asset URL naming convention: {transliterationKey}-intro / {transliterationKey}-{n}
  *              - TypeScript types updated (Surah V2, Track with isIntro)
@@ -46,9 +46,9 @@ describe('AC-7.1 — surahs.json V2 schema', () => {
     expect(total).toBe(105);
   });
 
-  test('total track count is 122 (105 ayahs + 17 intro tracks)', () => {
+  test('total track count is 210 (17 intro + 105 cumulative + 88 new-ayah tracks)', () => {
     const total = surahs.reduce((sum, s) => sum + s.totalTracks, 0);
-    expect(total).toBe(122);
+    expect(total).toBe(210);
   });
 
   test('each surah has required V2 schema fields', () => {
@@ -77,9 +77,9 @@ describe('AC-7.1 — surahs.json V2 schema', () => {
     });
   });
 
-  test('totalTracks = ayahCount + 1 for every surah', () => {
+  test('totalTracks = ayahCount x 2 for every surah', () => {
     surahs.forEach((s) => {
-      expect(s.totalTracks).toBe(s.ayahCount + 1);
+      expect(s.totalTracks).toBe(s.ayahCount * 2);
     });
   });
 
@@ -150,12 +150,12 @@ describe('AC-7.1 — getTracksForSurah() returns isIntro field', () => {
     });
   });
 
-  test('ayah track titles follow "Aya N" pattern', () => {
+  test('ayah track titles: "Ayah N" alone, "Ayahs 1 to N" together', () => {
     const tracks = getTracksForSurah('112-ikhlas');
-    expect(tracks[1].title).toBe('Aya 1');
-    expect(tracks[2].title).toBe('Aya 2');
-    expect(tracks[3].title).toBe('Aya 3');
-    expect(tracks[4].title).toBe('Aya 4');
+    expect(tracks[1].title).toBe('Ayah 1');
+    expect(tracks[2].title).toBe('Ayah 2');
+    expect(tracks[3].title).toBe('Ayahs 1 to 2');
+    expect(tracks[7].title).toBe('Ayahs 1 to 4');
   });
 });
 
@@ -177,13 +177,14 @@ describe('AC-7.1 — V2 asset URL naming convention', () => {
   test('ayah audio URL: assets/audio/{transliterationKey}-{n}.mp3', () => {
     const tracks = getTracksForSurah('1-fatiha');
     expect(tracks[1].url).toBe('assets/audio/1-fatiha-1.mp3');
-    expect(tracks[7].url).toBe('assets/audio/1-fatiha-7.mp3');
+    expect(tracks[12].url).toBe('assets/audio/1-fatiha-7-new.mp3');
+    expect(tracks[13].url).toBe('assets/audio/1-fatiha-7.mp3');
   });
 
   test('ayah image URL: assets/images/{transliterationKey}-{n}.jpg', () => {
     const tracks = getTracksForSurah('1-fatiha');
     expect(tracks[1].artwork).toBe('assets/images/1-fatiha-1.jpg');
-    expect(tracks[7].artwork).toBe('assets/images/1-fatiha-7.jpg');
+    expect(tracks[13].artwork).toBe('assets/images/1-fatiha-7.jpg');
   });
 
   test('099-zalzalah intro URL uses correct 3-digit prefix', () => {
@@ -196,7 +197,8 @@ describe('AC-7.1 — V2 asset URL naming convention', () => {
     const tracks = getTracksForSurah('112-ikhlas');
     expect(tracks[0].id).toBe('112-ikhlas-intro');
     expect(tracks[1].id).toBe('112-ikhlas-1');
-    expect(tracks[4].id).toBe('112-ikhlas-4');
+    expect(tracks[6].id).toBe('112-ikhlas-4-new');
+    expect(tracks[7].id).toBe('112-ikhlas-4');
   });
 
   test('all tracks are per-ayah (each ayah has its own image URL)', () => {
@@ -214,32 +216,32 @@ describe('AC-7.1 — V2 asset URL naming convention', () => {
 
 describe('AC-7.1 — getTracksForSurah() track counts for all 17 surahs', () => {
   const EXPECTED_COUNTS: [string, number][] = [
-    ['1-fatiha', 8],
-    ['099-zalzalah', 9],
-    ['100-adiyat', 12],
-    ['101-qariah', 12],
-    ['102-takathour', 9],
-    ['103-asr', 4],
-    ['104-humaza', 10],
-    ['105-fil', 6],
-    ['106-quraish', 5],
-    ['107-maun', 8],
-    ['108-kawtar', 4],
-    ['109-kafiroune', 7],
-    ['110-nasr', 4],
-    ['111-masad', 6],
-    ['112-ikhlas', 5],
-    ['113-falaq', 6],
-    ['114-nas', 7],
+    ['1-fatiha', 14],
+    ['099-zalzalah', 16],
+    ['100-adiyat', 22],
+    ['101-qariah', 22],
+    ['102-takathour', 16],
+    ['103-asr', 6],
+    ['104-humaza', 18],
+    ['105-fil', 10],
+    ['106-quraish', 8],
+    ['107-maun', 14],
+    ['108-kawtar', 6],
+    ['109-kafiroune', 12],
+    ['110-nasr', 6],
+    ['111-masad', 10],
+    ['112-ikhlas', 8],
+    ['113-falaq', 10],
+    ['114-nas', 12],
   ];
 
   test.each(EXPECTED_COUNTS)('getTracksForSurah("%s") returns %i tracks', (id, count) => {
     expect(getTracksForSurah(id)).toHaveLength(count);
   });
 
-  test('sum of all track counts is 122', () => {
+  test('sum of all track counts is 210', () => {
     const total = EXPECTED_COUNTS.reduce((sum, [, count]) => sum + count, 0);
-    expect(total).toBe(122);
+    expect(total).toBe(210);
   });
 });
 

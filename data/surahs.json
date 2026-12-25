@@ -7,7 +7,7 @@
     "meaning": "The Opening",
     "transliterationKey": "1-fatiha",
     "ayahCount": 7,
-    "totalTracks": 8,
+    "totalTracks": 14,
     "revelationType": "Meccan"
   },
   {
@@ -18,7 +18,7 @@
     "meaning": "The Earthquake",
     "transliterationKey": "099-zalzalah",
     "ayahCount": 8,
-    "totalTracks": 9,
+    "totalTracks": 16,
     "revelationType": "Medinan"
   },
   {
@@ -29,7 +29,7 @@
     "meaning": "The Chargers",
     "transliterationKey": "100-adiyat",
     "ayahCount": 11,
-    "totalTracks": 12,
+    "totalTracks": 22,
     "revelationType": "Meccan"
   },
   {
@@ -40,7 +40,7 @@
     "meaning": "The Calamity",
     "transliterationKey": "101-qariah",
     "ayahCount": 11,
-    "totalTracks": 12,
+    "totalTracks": 22,
     "revelationType": "Meccan"
   },
   {
@@ -51,7 +51,7 @@
     "meaning": "The Rivalry",
     "transliterationKey": "102-takathour",
     "ayahCount": 8,
-    "totalTracks": 9,
+    "totalTracks": 16,
     "revelationType": "Meccan"
   },
   {
@@ -62,7 +62,7 @@
     "meaning": "The Declining Day",
     "transliterationKey": "103-asr",
     "ayahCount": 3,
-    "totalTracks": 4,
+    "totalTracks": 6,
     "revelationType": "Meccan"
   },
   {
@@ -73,7 +73,7 @@
     "meaning": "The Slanderer",
     "transliterationKey": "104-humaza",
     "ayahCount": 9,
-    "totalTracks": 10,
+    "totalTracks": 18,
     "revelationType": "Meccan"
   },
   {
@@ -84,7 +84,7 @@
     "meaning": "The Elephant",
     "transliterationKey": "105-fil",
     "ayahCount": 5,
-    "totalTracks": 6,
+    "totalTracks": 10,
     "revelationType": "Meccan"
   },
   {
@@ -95,7 +95,7 @@
     "meaning": "Quraysh",
     "transliterationKey": "106-quraish",
     "ayahCount": 4,
-    "totalTracks": 5,
+    "totalTracks": 8,
     "revelationType": "Meccan"
   },
   {
@@ -106,7 +106,7 @@
     "meaning": "The Small Kindnesses",
     "transliterationKey": "107-maun",
     "ayahCount": 7,
-    "totalTracks": 8,
+    "totalTracks": 14,
     "revelationType": "Meccan"
   },
   {
@@ -117,7 +117,7 @@
     "meaning": "The Abundance",
     "transliterationKey": "108-kawtar",
     "ayahCount": 3,
-    "totalTracks": 4,
+    "totalTracks": 6,
     "revelationType": "Meccan"
   },
   {
@@ -128,7 +128,7 @@
     "meaning": "The Disbelievers",
     "transliterationKey": "109-kafiroune",
     "ayahCount": 6,
-    "totalTracks": 7,
+    "totalTracks": 12,
     "revelationType": "Meccan"
   },
   {
@@ -139,7 +139,7 @@
     "meaning": "The Divine Support",
     "transliterationKey": "110-nasr",
     "ayahCount": 3,
-    "totalTracks": 4,
+    "totalTracks": 6,
     "revelationType": "Medinan"
   },
   {
@@ -150,7 +150,7 @@
     "meaning": "The Palm Fiber",
     "transliterationKey": "111-masad",
     "ayahCount": 5,
-    "totalTracks": 6,
+    "totalTracks": 10,
     "revelationType": "Meccan"
   },
   {
@@ -161,7 +161,7 @@
     "meaning": "Sincerity",
     "transliterationKey": "112-ikhlas",
     "ayahCount": 4,
-    "totalTracks": 5,
+    "totalTracks": 8,
     "revelationType": "Meccan"
   },
   {
@@ -172,7 +172,7 @@
     "meaning": "The Daybreak",
     "transliterationKey": "113-falaq",
     "ayahCount": 5,
-    "totalTracks": 6,
+    "totalTracks": 10,
     "revelationType": "Meccan"
   },
   {
@@ -183,7 +183,7 @@
     "meaning": "Mankind",
     "transliterationKey": "114-nas",
     "ayahCount": 6,
-    "totalTracks": 7,
+    "totalTracks": 12,
     "revelationType": "Meccan"
   }
 ]

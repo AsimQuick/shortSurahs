@@ -6,7 +6,7 @@ A distraction-free Quran memorization app that plays looping ayah tracks offline
 ## Product Pillars
 - **Offline-first** — All audio bundled locally, zero network dependency. Prayer times are calculated on device. Network used only for auth
 - **Simplicity** — Minimal Apple Music-style UI, bottom tab navigation (Home, Prayers, Account)
-- **Memorization-focused** — Loop-until-ready playback model. Intros play once, ayahs loop. Per-ayah artwork
+- **Memorization-focused** — Loop-until-ready playback model. Intros play once, ayahs loop. Each new ayah comes alone first, then with the ayahs before it. Per-ayah artwork
 - **Privacy-respecting** — No geolocation. Prayer times from timezone only. No ads, no tracking
 
 ## Technology Stack

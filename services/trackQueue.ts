@@ -47,6 +47,9 @@
  *              startIndex) can start at a saved ayah, and isSurahQueued() tells
  *              whether a surah is already loaded so returning to it keeps the
  *              listener's place instead of restarting from the intro.
+ *              Sprint 8 (US-18): every ayah after the first is queued alone
+ *              ("Al-Ikhlas, Ayah 2") before the ayahs so far ("Al-Ikhlas,
+ *              Ayahs 1 to 2"). Order and names come from data/trackList.ts.
  * @project shortSurahs
  * @sprint Sprint 2 — US-5 AC-5.2, AC-5.3; Sprint 3 — US-5 AC-5.4, AC-5.5, AC-5.6, AC-5.8; Sprint 4 — US-6 AC-6.2; Sprint 5 — US-7 AC-7.1, AC-7.4; Sprint 7 — US-15, US-17
  */
@@ -56,6 +59,7 @@ import { getSurahs } from '../data/dataUtils';
 import { getArtwork } from '../data/artworkMap';
 import { getAudioAsset } from '../data/audioMap';
 import { RECITER_NAME } from '../data/reciter';
+import { getTrackParts } from '../data/trackList';
 import { clearExpiredSleepTimer } from '../store/sleepTimerStore';
 
 /** Album name shown with the reciter on lock screens and car displays. */
@@ -65,7 +69,7 @@ export const ALBUM_NAME = 'Short Surahs';
  * Loads all tracks for the given surah into the TrackPlayer queue.
  * Clears any existing queue first (supports re-opening with a different surah).
  * Tracks are sourced from bundled assets via require() — no streaming.
- * Track order: intro track first, then ayah tracks 1..ayahCount.
+ * Track order: see data/trackList.ts.
  *
  * @param surahId - The surah id (e.g. "1-fatiha", "112-ikhlas")
  */
@@ -110,10 +114,10 @@ export async function loadSurahQueue(surahId: string, startIndex = 0): Promise<v
     });
   }
 
-  // Ayah tracks (AC-7.1: ayahCount tracks with per-ayah keys).
-  for (let i = 0; i < surah.ayahCount; i++) {
-    const trackKey = `${surah.transliterationKey}-${i + 1}`;
-    const audioAsset = getAudioAsset(surah.transliterationKey, String(i + 1));
+  // Ayah tracks: ayah 1, then each further ayah alone followed by ayahs 1..n (US-18).
+  for (const { part, label } of getTrackParts(surah.ayahCount).slice(1)) {
+    const trackKey = `${surah.transliterationKey}-${part}`;
+    const audioAsset = getAudioAsset(surah.transliterationKey, part);
     if (audioAsset === undefined) {
       console.error(
         `[shortSurahs] loadSurahQueue: missing track "${trackKey}.mp3" — skipping.`
@@ -123,10 +127,10 @@ export async function loadSurahQueue(surahId: string, startIndex = 0): Promise<v
     validTracks.push({
       id: trackKey,
       url: audioAsset as unknown as string,
-      title: `${surah.nameEnglish}, Ayah ${i + 1}`,
+      title: `${surah.nameEnglish}, ${label}`,
       artist: RECITER_NAME,
       album: ALBUM_NAME,
-      artwork: getArtwork(surah.transliterationKey, String(i + 1)) as unknown as string,
+      artwork: getArtwork(surah.transliterationKey, part) as unknown as string,
     });
   }
 

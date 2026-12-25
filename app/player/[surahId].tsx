@@ -14,7 +14,8 @@
  *              AC-5.8: isPlayDisabled when trackCount === 0
  *              AC-7.5: getArtwork() per-ayah artwork resolution
  *
- *              Track label format updated to "Intro" / "Ayah N of M".
+ *              Track labels come from data/trackList.ts: "Introduction",
+ *              "Ayah 3" (alone) or "Ayahs 1 to 3" (US-18).
  *
  *              Sprint 7:
  *              - Wording: "Introduction" (matches the mini player) and
@@ -45,6 +46,7 @@ import Svg, { Defs, Ellipse, LinearGradient, RadialGradient, Rect, Stop } from '
 import { CopilotProvider, CopilotStep, useCopilot, walkthroughable, type TooltipProps } from 'react-native-copilot';
 import { getSurahs } from '../../data/dataUtils';
 import { getArtwork } from '../../data/artworkMap';
+import { getTrackPart } from '../../data/trackList';
 import {
   isSurahQueued,
   loadSurahQueue,
@@ -192,14 +194,11 @@ function PlayerScreenInner() {
   const setCurrentTrackIndex = usePlayerStore((s) => s.setCurrentTrackIndex);
   const setIsPlaying = usePlayerStore((s) => s.setIsPlaying);
 
-  // Per-ayah artwork (AC-7.5): index 0 → 'intro', index N → String(N)
-  const trackPart = currentTrackIndex === 0 ? 'intro' : String(currentTrackIndex);
-  const artwork = surah ? getArtwork(surah.transliterationKey, trackPart) : undefined;
-
-  // Track label: "Introduction" for index 0, "Ayah N of M" for ayah tracks
+  // Per-ayah artwork (AC-7.5). A track with one ayah alone shows the same
+  // picture as the track that follows it (US-18).
   const ayahCount = surah?.ayahCount ?? 0;
-  const trackLabel =
-    currentTrackIndex === 0 ? 'Introduction' : `Ayah ${currentTrackIndex} of ${ayahCount}`;
+  const { part: trackPart, ayah: currentAyah, label: trackLabel } = getTrackPart(ayahCount, currentTrackIndex);
+  const artwork = surah ? getArtwork(surah.transliterationKey, trackPart) : undefined;
 
   // Disabled states
   const isPrevDisabled = currentTrackIndex === 0;
@@ -219,7 +218,7 @@ function PlayerScreenInner() {
 
   // Artwork crossfade on ayah change
   const imageOpacity = useRef(new Animated.Value(1)).current;
-  const prevTrackIndexRef = useRef(currentTrackIndex);
+  const prevAyahRef = useRef(currentAyah);
 
   // Ambient glow pulse
   const glowOpacity = useRef(new Animated.Value(0.15)).current;
@@ -271,8 +270,8 @@ function PlayerScreenInner() {
   // ---------------------------------------------------------------------------
 
   useEffect(() => {
-    if (prevTrackIndexRef.current === currentTrackIndex) return;
-    prevTrackIndexRef.current = currentTrackIndex;
+    if (prevAyahRef.current === currentAyah) return;
+    prevAyahRef.current = currentAyah;
 
     if (reduceMotion) return;
 
@@ -290,7 +289,7 @@ function PlayerScreenInner() {
         useNativeDriver: true,
       }),
     ]).start();
-  }, [currentTrackIndex, reduceMotion, imageOpacity]);
+  }, [currentAyah, reduceMotion, imageOpacity]);
 
   // ---------------------------------------------------------------------------
   // Ambient glow pulse (8000ms cycle)
@@ -567,7 +566,7 @@ function PlayerScreenInner() {
             <SectionLabelLine />
           </View>
 
-          {/* Track indicator — "Introduction" or "Ayah N of M" */}
+          {/* Track indicator — "Introduction", "Ayah 3" or "Ayahs 1 to 3" */}
           <CopilotStep
             text="Each surah begins with an introduction. Learning the key themes and vocabulary helps anchor your memorisation."
             order={1}

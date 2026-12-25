@@ -14,23 +14,23 @@ const fs = require('fs');
 const SURAHS_PATH = path.resolve(__dirname, '../data/surahs.json');
 
 const EXPECTED_SURAHS = [
-  { id: '1-fatiha',      number: 1,   nameEnglish: 'Al-Fatiha',   nameArabic: 'الفاتحة',  transliterationKey: '1-fatiha',      ayahCount: 7,  totalTracks: 8  },
-  { id: '099-zalzalah',  number: 99,  nameEnglish: 'Az-Zalzalah', nameArabic: 'الزلزلة',  transliterationKey: '099-zalzalah',  ayahCount: 8,  totalTracks: 9  },
-  { id: '100-adiyat',    number: 100, nameEnglish: 'Al-Adiyat',   nameArabic: 'العاديات', transliterationKey: '100-adiyat',    ayahCount: 11, totalTracks: 12 },
-  { id: '101-qariah',    number: 101, nameEnglish: 'Al-Qariah',   nameArabic: 'القارعة',  transliterationKey: '101-qariah',    ayahCount: 11, totalTracks: 12 },
-  { id: '102-takathour', number: 102, nameEnglish: 'At-Takathur', nameArabic: 'التكاثر',  transliterationKey: '102-takathour', ayahCount: 8,  totalTracks: 9  },
-  { id: '103-asr',       number: 103, nameEnglish: 'Al-Asr',      nameArabic: 'العصر',    transliterationKey: '103-asr',       ayahCount: 3,  totalTracks: 4  },
-  { id: '104-humaza',    number: 104, nameEnglish: 'Al-Humazah',  nameArabic: 'الهمزة',   transliterationKey: '104-humaza',    ayahCount: 9,  totalTracks: 10 },
-  { id: '105-fil',       number: 105, nameEnglish: 'Al-Fil',      nameArabic: 'الفيل',    transliterationKey: '105-fil',       ayahCount: 5,  totalTracks: 6  },
-  { id: '106-quraish',   number: 106, nameEnglish: 'Quraysh',     nameArabic: 'قريش',     transliterationKey: '106-quraish',   ayahCount: 4,  totalTracks: 5  },
-  { id: '107-maun',      number: 107, nameEnglish: "Al-Ma'un",    nameArabic: 'الماعون',  transliterationKey: '107-maun',      ayahCount: 7,  totalTracks: 8  },
-  { id: '108-kawtar',    number: 108, nameEnglish: 'Al-Kawthar',  nameArabic: 'الكوثر',   transliterationKey: '108-kawtar',    ayahCount: 3,  totalTracks: 4  },
-  { id: '109-kafiroune', number: 109, nameEnglish: 'Al-Kafirun',  nameArabic: 'الكافرون', transliterationKey: '109-kafiroune', ayahCount: 6,  totalTracks: 7  },
-  { id: '110-nasr',      number: 110, nameEnglish: 'An-Nasr',     nameArabic: 'النصر',    transliterationKey: '110-nasr',      ayahCount: 3,  totalTracks: 4  },
-  { id: '111-masad',     number: 111, nameEnglish: 'Al-Masad',    nameArabic: 'المسد',    transliterationKey: '111-masad',     ayahCount: 5,  totalTracks: 6  },
-  { id: '112-ikhlas',    number: 112, nameEnglish: 'Al-Ikhlas',   nameArabic: 'الإخلاص',  transliterationKey: '112-ikhlas',    ayahCount: 4,  totalTracks: 5  },
-  { id: '113-falaq',     number: 113, nameEnglish: 'Al-Falaq',    nameArabic: 'الفلق',    transliterationKey: '113-falaq',     ayahCount: 5,  totalTracks: 6  },
-  { id: '114-nas',       number: 114, nameEnglish: 'An-Nas',      nameArabic: 'الناس',    transliterationKey: '114-nas',       ayahCount: 6,  totalTracks: 7  },
+  { id: '1-fatiha',      number: 1,   nameEnglish: 'Al-Fatiha',   nameArabic: 'الفاتحة',  transliterationKey: '1-fatiha',      ayahCount: 7,  totalTracks: 14  },
+  { id: '099-zalzalah',  number: 99,  nameEnglish: 'Az-Zalzalah', nameArabic: 'الزلزلة',  transliterationKey: '099-zalzalah',  ayahCount: 8,  totalTracks: 16  },
+  { id: '100-adiyat',    number: 100, nameEnglish: 'Al-Adiyat',   nameArabic: 'العاديات', transliterationKey: '100-adiyat',    ayahCount: 11, totalTracks: 22 },
+  { id: '101-qariah',    number: 101, nameEnglish: 'Al-Qariah',   nameArabic: 'القارعة',  transliterationKey: '101-qariah',    ayahCount: 11, totalTracks: 22 },
+  { id: '102-takathour', number: 102, nameEnglish: 'At-Takathur', nameArabic: 'التكاثر',  transliterationKey: '102-takathour', ayahCount: 8,  totalTracks: 16  },
+  { id: '103-asr',       number: 103, nameEnglish: 'Al-Asr',      nameArabic: 'العصر',    transliterationKey: '103-asr',       ayahCount: 3,  totalTracks: 6  },
+  { id: '104-humaza',    number: 104, nameEnglish: 'Al-Humazah',  nameArabic: 'الهمزة',   transliterationKey: '104-humaza',    ayahCount: 9,  totalTracks: 18 },
+  { id: '105-fil',       number: 105, nameEnglish: 'Al-Fil',      nameArabic: 'الفيل',    transliterationKey: '105-fil',       ayahCount: 5,  totalTracks: 10  },
+  { id: '106-quraish',   number: 106, nameEnglish: 'Quraysh',     nameArabic: 'قريش',     transliterationKey: '106-quraish',   ayahCount: 4,  totalTracks: 8  },
+  { id: '107-maun',      number: 107, nameEnglish: "Al-Ma'un",    nameArabic: 'الماعون',  transliterationKey: '107-maun',      ayahCount: 7,  totalTracks: 14  },
+  { id: '108-kawtar',    number: 108, nameEnglish: 'Al-Kawthar',  nameArabic: 'الكوثر',   transliterationKey: '108-kawtar',    ayahCount: 3,  totalTracks: 6  },
+  { id: '109-kafiroune', number: 109, nameEnglish: 'Al-Kafirun',  nameArabic: 'الكافرون', transliterationKey: '109-kafiroune', ayahCount: 6,  totalTracks: 12  },
+  { id: '110-nasr',      number: 110, nameEnglish: 'An-Nasr',     nameArabic: 'النصر',    transliterationKey: '110-nasr',      ayahCount: 3,  totalTracks: 6  },
+  { id: '111-masad',     number: 111, nameEnglish: 'Al-Masad',    nameArabic: 'المسد',    transliterationKey: '111-masad',     ayahCount: 5,  totalTracks: 10  },
+  { id: '112-ikhlas',    number: 112, nameEnglish: 'Al-Ikhlas',   nameArabic: 'الإخلاص',  transliterationKey: '112-ikhlas',    ayahCount: 4,  totalTracks: 8  },
+  { id: '113-falaq',     number: 113, nameEnglish: 'Al-Falaq',    nameArabic: 'الفلق',    transliterationKey: '113-falaq',     ayahCount: 5,  totalTracks: 10  },
+  { id: '114-nas',       number: 114, nameEnglish: 'An-Nas',      nameArabic: 'الناس',    transliterationKey: '114-nas',       ayahCount: 6,  totalTracks: 12  },
 ];
 
 describe('data/surahs.json', () => {
@@ -58,9 +58,9 @@ describe('data/surahs.json', () => {
     expect(total).toBe(105);
   });
 
-  test('total track count across all surahs is 122 (105 ayahs + 17 intros)', () => {
+  test('total track count across all surahs is 210 (17 intros + 105 cumulative + 88 new-ayah tracks)', () => {
     const total = surahs.reduce((sum, s) => sum + s.totalTracks, 0);
-    expect(total).toBe(122);
+    expect(total).toBe(210);
   });
 
   test('surahs are in Quran order: 1, 99, 100, 101, ..., 114', () => {
@@ -74,9 +74,9 @@ describe('data/surahs.json', () => {
     });
   });
 
-  test('totalTracks equals ayahCount + 1 for every surah', () => {
+  test('totalTracks equals ayahCount x 2 for every surah (US-18: intro, ayah 1, then two tracks per ayah)', () => {
     surahs.forEach((s) => {
-      expect(s.totalTracks).toBe(s.ayahCount + 1);
+      expect(s.totalTracks).toBe(s.ayahCount * 2);
     });
   });
 
@@ -121,7 +121,7 @@ describe('data/surahs.json', () => {
       expect(surah.ayahCount).toBe(ayahCount);
     });
 
-    test(`totalTracks is ${totalTracks} (ayahCount + 1 intro)`, () => {
+    test(`totalTracks is ${totalTracks} (ayahCount x 2)`, () => {
       expect(surah.totalTracks).toBe(totalTracks);
     });
   });

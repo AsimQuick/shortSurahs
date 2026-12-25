@@ -17,6 +17,7 @@
  * @sprint Sprint 5 — US-7 AC-7.5
  */
 
+import { getTrackPart } from '../data/trackList';
 import * as fs from 'fs';
 import * as path from 'path';
 
@@ -44,25 +45,15 @@ describe('AC-7.5 — file header', () => {
 // ---------------------------------------------------------------------------
 
 describe('AC-7.5 — trackPart: intro key for index 0, ayah key for index N', () => {
-  test("trackPart is 'intro' when currentTrackIndex === 0", () => {
-    // The ternary: currentTrackIndex === 0 ? 'intro' : String(currentTrackIndex)
-    expect(source).toMatch(/currentTrackIndex\s*===\s*0\s*\?\s*['"]intro['"]/);
+  test('trackPart comes from data/trackList.ts for the current track', () => {
+    expect(source).toMatch(/part:\s*trackPart\b[^=]*=\s*getTrackPart\(ayahCount, currentTrackIndex\)/);
   });
 
-  test('trackPart uses String(currentTrackIndex) for ayah tracks', () => {
-    // The else branch of the trackPart ternary
-    expect(source).toMatch(/String\(currentTrackIndex\)/);
-  });
-
-  test('trackPart variable is defined in the component body', () => {
-    expect(source).toMatch(/const\s+trackPart\s*=/);
-  });
-
-  test('trackPart covers intro key (index 0 → intro)', () => {
-    // Ensure the 'intro' string appears in the trackPart expression context
-    const trackPartIdx = source.indexOf('const trackPart =');
-    const afterDecl = source.slice(trackPartIdx, trackPartIdx + 120);
-    expect(afterDecl).toContain("'intro'");
+  test("index 0 is 'intro'; ayah tracks use the ayah number, with -new when alone", () => {
+    expect(getTrackPart(4, 0).part).toBe('intro');
+    expect(getTrackPart(4, 1).part).toBe('1');
+    expect(getTrackPart(4, 2).part).toBe('2-new');
+    expect(getTrackPart(4, 3).part).toBe('2');
   });
 });
 
@@ -130,9 +121,7 @@ describe('AC-7.5 — artwork reactivity: updates when currentTrackIndex changes'
 
   test('trackPart expression depends on currentTrackIndex directly', () => {
     // trackPart recomputes every render because currentTrackIndex is reactive
-    const trackPartIdx = source.indexOf('const trackPart =');
-    const afterDecl = source.slice(trackPartIdx, trackPartIdx + 120);
-    expect(afterDecl).toContain('currentTrackIndex');
+    expect(source).toContain('getTrackPart(ayahCount, currentTrackIndex)');
   });
 
   test('artwork expression depends on trackPart (chain: index → part → artwork)', () => {
@@ -167,10 +156,7 @@ describe('AC-7.5 — artwork reactivity: updates when currentTrackIndex changes'
 describe('AC-7.5 — intro track artwork: uses intro image key', () => {
   test("index 0 maps to trackPart 'intro' (not '0' or '1')", () => {
     // The ternary must use the string 'intro', not a numeric coercion of 0
-    const trackPartIdx = source.indexOf('const trackPart =');
-    const afterDecl = source.slice(trackPartIdx, trackPartIdx + 120);
-    expect(afterDecl).toContain("'intro'");
-    expect(afterDecl).not.toMatch(/:\s*['"]0['"]/);
+    expect(getTrackPart(4, 0).part).toBe('intro');
   });
 
   test('artworkMap is imported from data/artworkMap', () => {

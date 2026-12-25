@@ -1,0 +1,495 @@
+{
+ "_about": "Start and end of each ayah, in seconds, in the longest original track of the surah. joinedToNext: the reciter runs into the next ayah without a pause, so the cut was placed by hand on the join. Used by scripts/build-ayah-tracks.py.",
+ "surahs": {
+  "1-fatiha": {
+   "ayahs": [
+    {
+     "start": 0.22,
+     "end": 4.041
+    },
+    {
+     "start": 4.11,
+     "end": 8.112
+    },
+    {
+     "start": 8.23,
+     "end": 11.295
+    },
+    {
+     "start": 11.37,
+     "end": 14.627
+    },
+    {
+     "start": 14.75,
+     "end": 19.416
+    },
+    {
+     "start": 19.47,
+     "end": 23.1
+    },
+    {
+     "start": 23.11,
+     "end": 36.089
+    }
+   ]
+  },
+  "099-zalzalah": {
+   "ayahs": [
+    {
+     "start": 0.16,
+     "end": 3.852
+    },
+    {
+     "start": 4.1,
+     "end": 7.454
+    },
+    {
+     "start": 7.74,
+     "end": 11.614
+    },
+    {
+     "start": 11.95,
+     "end": 15.994
+    },
+    {
+     "start": 16.32,
+     "end": 20.105
+    },
+    {
+     "start": 20.46,
+     "end": 27.997
+    },
+    {
+     "start": 28.44,
+     "end": 34.233
+    },
+    {
+     "start": 34.68,
+     "end": 41.187
+    }
+   ]
+  },
+  "100-adiyat": {
+   "ayahs": [
+    {
+     "start": 0.18,
+     "end": 2.964
+    },
+    {
+     "start": 3.2,
+     "end": 5.947
+    },
+    {
+     "start": 6.22,
+     "end": 9.11
+    },
+    {
+     "start": 9.4,
+     "end": 12.233
+    },
+    {
+     "start": 12.54,
+     "end": 15.475
+    },
+    {
+     "start": 15.69,
+     "end": 21.502
+    },
+    {
+     "start": 21.78,
+     "end": 26.77
+    },
+    {
+     "start": 27.03,
+     "end": 32.696
+    },
+    {
+     "start": 32.97,
+     "end": 39.102
+    },
+    {
+     "start": 39.52,
+     "end": 43.053
+    },
+    {
+     "start": 43.4,
+     "end": 51.015
+    }
+   ]
+  },
+  "101-qariah": {
+   "ayahs": [
+    {
+     "start": 0.17,
+     "end": 1.27,
+     "joinedToNext": true
+    },
+    {
+     "start": 1.395,
+     "end": 2.984
+    },
+    {
+     "start": 3.28,
+     "end": 6.486
+    },
+    {
+     "start": 6.67,
+     "end": 12.742
+    },
+    {
+     "start": 13.19,
+     "end": 18.888
+    },
+    {
+     "start": 19.27,
+     "end": 24.385
+    },
+    {
+     "start": 24.73,
+     "end": 28.216
+    },
+    {
+     "start": 28.5,
+     "end": 33.295
+    },
+    {
+     "start": 33.65,
+     "end": 36.737
+    },
+    {
+     "start": 37.04,
+     "end": 40.538
+    },
+    {
+     "start": 40.88,
+     "end": 43.572
+    }
+   ]
+  },
+  "102-takathour": {
+   "ayahs": [
+    {
+     "start": 0.15,
+     "end": 2.794
+    },
+    {
+     "start": 3.09,
+     "end": 6.396
+    },
+    {
+     "start": 6.61,
+     "end": 9.848
+    },
+    {
+     "start": 10.21,
+     "end": 14.747
+    },
+    {
+     "start": 15.03,
+     "end": 19.746
+    },
+    {
+     "start": 20.04,
+     "end": 23.737
+    },
+    {
+     "start": 24.08,
+     "end": 29.903
+    },
+    {
+     "start": 30.29,
+     "end": 37.785
+    }
+   ]
+  },
+  "103-asr": {
+   "ayahs": [
+    {
+     "start": 0.19,
+     "end": 1.547
+    },
+    {
+     "start": 1.83,
+     "end": 6.576
+    },
+    {
+     "start": 6.89,
+     "end": 16.982
+    }
+   ]
+  },
+  "104-humaza": {
+   "ayahs": [
+    {
+     "start": 0.21,
+     "end": 3.852
+    },
+    {
+     "start": 4.16,
+     "end": 8.461
+    },
+    {
+     "start": 8.81,
+     "end": 12.941
+    },
+    {
+     "start": 13.27,
+     "end": 18.109
+    },
+    {
+     "start": 18.44,
+     "end": 21.661
+    },
+    {
+     "start": 22.0,
+     "end": 25.433
+    },
+    {
+     "start": 25.77,
+     "end": 29.693
+    },
+    {
+     "start": 30.07,
+     "end": 34.492
+    },
+    {
+     "start": 35.02,
+     "end": 38.922
+    }
+   ]
+  },
+  "105-fil": {
+   "ayahs": [
+    {
+     "start": 0.18,
+     "end": 5.468
+    },
+    {
+     "start": 5.77,
+     "end": 10.517
+    },
+    {
+     "start": 10.83,
+     "end": 15.545
+    },
+    {
+     "start": 15.89,
+     "end": 22.24
+    },
+    {
+     "start": 22.62,
+     "end": 27.249
+    }
+   ]
+  },
+  "106-quraish": {
+   "ayahs": [
+    {
+     "start": 0.2,
+     "end": 3.034
+    },
+    {
+     "start": 3.46,
+     "end": 9.718
+    },
+    {
+     "start": 10.32,
+     "end": 14.6
+    },
+    {
+     "start": 15.13,
+     "end": 24.694
+    }
+   ]
+  },
+  "107-maun": {
+   "ayahs": [
+    {
+     "start": 0.14,
+     "end": 4.75
+    },
+    {
+     "start": 5.23,
+     "end": 10.028
+    },
+    {
+     "start": 10.43,
+     "end": 15.535
+    },
+    {
+     "start": 16.02,
+     "end": 19.387
+    },
+    {
+     "start": 19.77,
+     "end": 25.572
+    },
+    {
+     "start": 25.98,
+     "end": 30.62,
+     "joinedToNext": true
+    },
+    {
+     "start": 30.6,
+     "end": 34.592
+    }
+   ]
+  },
+  "108-kawtar": {
+   "ayahs": [
+    {
+     "start": 0.21,
+     "end": 4.57
+    },
+    {
+     "start": 5.11,
+     "end": 8.162
+    },
+    {
+     "start": 8.58,
+     "end": 12.632
+    }
+   ]
+  },
+  "109-kafiroune": {
+   "ayahs": [
+    {
+     "start": 0.28,
+     "end": 4.111
+    },
+    {
+     "start": 4.52,
+     "end": 8.531
+    },
+    {
+     "start": 8.94,
+     "end": 14.069
+    },
+    {
+     "start": 14.53,
+     "end": 19.127
+    },
+    {
+     "start": 19.6,
+     "end": 24.734
+    },
+    {
+     "start": 25.2,
+     "end": 29.703
+    }
+   ]
+  },
+  "110-nasr": {
+   "ayahs": [
+    {
+     "start": 0.24,
+     "end": 5.468
+    },
+    {
+     "start": 5.98,
+     "end": 13.879
+    },
+    {
+     "start": 14.27,
+     "end": 23.088
+    }
+   ]
+  },
+  "111-masad": {
+   "ayahs": [
+    {
+     "start": 0.19,
+     "end": 4.68
+    },
+    {
+     "start": 5.14,
+     "end": 10.028
+    },
+    {
+     "start": 10.56,
+     "end": 14.777
+    },
+    {
+     "start": 15.14,
+     "end": 20.035
+    },
+    {
+     "start": 20.61,
+     "end": 25.702
+    }
+   ]
+  },
+  "112-ikhlas": {
+   "ayahs": [
+    {
+     "start": 0.01,
+     "end": 2.625
+    },
+    {
+     "start": 3.09,
+     "end": 5.309
+    },
+    {
+     "start": 5.77,
+     "end": 8.84
+    },
+    {
+     "start": 9.32,
+     "end": 13.161
+    }
+   ]
+  },
+  "113-falaq": {
+   "ayahs": [
+    {
+     "start": 0,
+     "end": 3.193
+    },
+    {
+     "start": 3.68,
+     "end": 6.995
+    },
+    {
+     "start": 7.43,
+     "end": 12.163
+    },
+    {
+     "start": 12.64,
+     "end": 18.379
+    },
+    {
+     "start": 18.86,
+     "end": 23.836
+    }
+   ]
+  },
+  "114-nas": {
+   "ayahs": [
+    {
+     "start": 0.05,
+     "end": 4.301
+    },
+    {
+     "start": 5.05,
+     "end": 8.112
+    },
+    {
+     "start": 8.79,
+     "end": 12.133
+    },
+    {
+     "start": 12.82,
+     "end": 18.528
+    },
+    {
+     "start": 18.96,
+     "end": 24.575
+    },
+    {
+     "start": 25.18,
+     "end": 30.362
+    }
+   ]
+  }
+ }
+}

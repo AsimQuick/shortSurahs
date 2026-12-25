@@ -16,6 +16,8 @@
  *              the listener left off after the app is closed. isPlaying is not
  *              saved and starts false, because nothing plays until they tap play.
  *              Cleared on logout and account deletion (AuthContext).
+ *              Sprint 8 (US-18): saved version 1; places saved by older versions
+ *              are moved to the same recitation in the longer track list.
  * @project shortSurahs
  * @sprint Sprint 3 — US-5 AC-5.7; Sprint 7 — US-17
  */
@@ -23,6 +25,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
+import { migrateLegacyTrackIndex } from '../data/trackList';
 
 export const PLAYER_STORAGE_KEY = 'player-storage';
 
@@ -52,6 +55,14 @@ export const usePlayerStore = create<PlayerState>()(
     {
       name: PLAYER_STORAGE_KEY,
       storage: createJSONStorage(() => AsyncStorage),
+      // Version 1 (US-18): the "new ayah" tracks moved every later queue index, so
+      // a place saved by an older app version is converted to the same ayah.
+      version: 1,
+      migrate: (saved, version) => {
+        const state = saved as Pick<PlayerState, 'currentSurahId' | 'currentTrackIndex'>;
+        if (version >= 1) return state;
+        return { ...state, currentTrackIndex: migrateLegacyTrackIndex(state.currentTrackIndex) };
+      },
       // Only the place is saved; playback always starts paused after a restart.
       partialize: (state) => ({
         currentSurahId: state.currentSurahId,
