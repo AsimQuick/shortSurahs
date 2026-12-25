@@ -77,6 +77,8 @@ The following is fully implemented, tested (680 tests, 95%+ coverage), and merge
 | 114 | An-Nas | `114-nas` | 6 | 7 (6 ayahs + intro) | 7 (6 ayahs + intro) |
 | **Total** | | | **105** | **122** | **122** |
 
+> **Updated by Sprint 8 (US-18):** 210 audio files. Every ayah after the first also has `{key}-{n}-new.mp3` (that ayah alone), played before `{key}-{n}.mp3` (ayahs 1..n). Images are unchanged (122); both tracks share one. See `/scrum-master/sprint8.md`.
+
 **Asset issues — RESOLVED:**
 - ~~`099-zalzila-intro.mp3` renamed to `099-zalzalah-intro.mp3`~~ DONE
 - ~~`1-fatiha-bismillah.mp3` deleted~~ DONE

@@ -10,6 +10,7 @@
  */
 
 import type { Surah, Track } from '../types';
+import { getTrackParts } from './trackList';
 
 const surahsData: Surah[] = require('./surahs.json');
 
@@ -23,12 +24,13 @@ export function getSurahs(): Surah[] {
 /**
  * Returns an ordered list of Track objects for the given surahId.
  *
- * Track ordering: intro track first (isIntro: true), then ayah tracks 1..ayahCount
- * (isIntro: false). Total tracks = ayahCount + 1 = totalTracks.
+ * Track ordering: intro track first (isIntro: true), then the ayah tracks in
+ * the order given by data/trackList.ts (isIntro: false). Total = totalTracks.
  *
  * Asset URL pattern:
  *   Intro audio:  assets/audio/{transliterationKey}-intro.mp3
- *   Ayah audio:   assets/audio/{transliterationKey}-{n}.mp3
+ *   Ayah audio:   assets/audio/{transliterationKey}-{n}.mp3 (ayahs 1..n)
+ *   New ayah:     assets/audio/{transliterationKey}-{n}-new.mp3 (ayah n alone)
  *   Intro image:  assets/images/{transliterationKey}-intro.jpg
  *   Ayah image:   assets/images/{transliterationKey}-{n}.jpg
  *
@@ -51,14 +53,15 @@ export function getTracksForSurah(surahId: string): Track[] {
     isIntro: true,
   });
 
-  // Ayah tracks — loop until user advances (AC-7.4).
-  for (let i = 1; i <= surah.ayahCount; i++) {
+  // Ayah tracks — loop until user advances (AC-7.4). Each ayah after the first
+  // comes alone before it is joined to the ones before it (US-18).
+  for (const { part, ayah, label } of getTrackParts(surah.ayahCount).slice(1)) {
     tracks.push({
-      id: `${surah.transliterationKey}-${i}`,
-      url: `assets/audio/${surah.transliterationKey}-${i}.mp3`,
-      title: `Aya ${i}`,
+      id: `${surah.transliterationKey}-${part}`,
+      url: `assets/audio/${surah.transliterationKey}-${part}.mp3`,
+      title: label,
       artist: 'shortSurahs',
-      artwork: `assets/images/${surah.transliterationKey}-${i}.jpg`,
+      artwork: `assets/images/${surah.transliterationKey}-${ayah}.jpg`,
       isIntro: false,
     });
   }

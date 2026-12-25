@@ -109,9 +109,8 @@ describe('US-12 — mini player and welcome copy', () => {
     expect(nowPlaying).not.toMatch(/ · /);
   });
 
-  test('mini player stacks surah name over "Ayah N of M" / "Introduction"', () => {
-    expect(nowPlaying).toContain("'Introduction'");
-    expect(nowPlaying).toMatch(/`Ayah \$\{currentTrackIndex\} of \$\{surah\.ayahCount\}`/);
+  test('mini player stacks surah name over the shared track label', () => {
+    expect(nowPlaying).toContain('getTrackPart(surah.ayahCount, currentTrackIndex).label');
     expect(nowPlaying).toMatch(/<View style=\{styles\.trackText\}/);
   });
 

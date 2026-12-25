@@ -242,7 +242,7 @@ describe('AC-6.4 — Track metadata for Android notification current track info'
   });
 
   test('track title format is "surahName, Ayah N" (Sprint 7: no em dash)', () => {
-    expect(trackQueueSource).toMatch(/`\$\{surah\.nameEnglish\}, Ayah\s/);
+    expect(trackQueueSource).toMatch(/`\$\{surah\.nameEnglish\}, \$\{label\}`/);
   });
 
   test('track artist is set (displayed below the track title in notification)', () => {

@@ -1,8 +1,8 @@
 /**
  * @file __tests__/audio-map-v2.test.ts
- * @description Unit tests for AC-7.2: Audio map rewrite — 122 tracks.
+ * @description Unit tests for AC-7.2: Audio map rewrite — 210 tracks.
  *              Verifies:
- *              - data/audioMap.ts contains exactly 122 require() entries
+ *              - data/audioMap.ts contains exactly 210 require() entries
  *              - Keys follow V2 naming convention: {transliterationKey}-intro
  *                and {transliterationKey}-{ayahNumber}
  *              - Every key in audioMap has a corresponding file in assets/audio/
@@ -46,10 +46,10 @@ function listAudioFiles(): string[] {
 }
 
 // ---------------------------------------------------------------------------
-// AC-7.2: audioMap.ts — 122 entries
+// AC-7.2: audioMap.ts — 210 entries
 // ---------------------------------------------------------------------------
 
-describe('AC-7.2 — data/audioMap.ts — 122 entries', () => {
+describe('AC-7.2 — data/audioMap.ts — 210 entries', () => {
   let audioMapSource: string;
 
   beforeAll(() => {
@@ -60,14 +60,14 @@ describe('AC-7.2 — data/audioMap.ts — 122 entries', () => {
     expect(fs.existsSync(AUDIO_MAP_PATH)).toBe(true);
   });
 
-  test('contains exactly 122 require() entries', () => {
+  test('contains exactly 210 require() entries', () => {
     const paths = extractRequirePaths(audioMapSource);
-    expect(paths).toHaveLength(122);
+    expect(paths).toHaveLength(210);
   });
 
-  test('contains exactly 122 map keys', () => {
+  test('contains exactly 210 map keys', () => {
     const keys = extractMapKeys(audioMapSource);
-    expect(keys).toHaveLength(122);
+    expect(keys).toHaveLength(210);
   });
 
   test('all require() paths reference .mp3 files', () => {
@@ -104,10 +104,10 @@ describe('AC-7.2 — V2 key naming convention', () => {
     audioMapSource = fs.readFileSync(AUDIO_MAP_PATH, 'utf8');
   });
 
-  test('all keys follow {transliterationKey}-intro or {transliterationKey}-{n} pattern', () => {
+  test('all keys follow {transliterationKey}-intro {transliterationKey}-{n} or {transliterationKey}-{n}-new pattern', () => {
     const keys = extractMapKeys(audioMapSource);
     keys.forEach((key) => {
-      expect(key).toMatch(/^[\w]+-[\w]+-(\d+|intro)$/);
+      expect(key).toMatch(/^[\w]+-[\w]+-(\d+(-new)?|intro)$/);
     });
   });
 
@@ -117,10 +117,11 @@ describe('AC-7.2 — V2 key naming convention', () => {
     expect(introKeys).toHaveLength(17);
   });
 
-  test('has exactly 105 ayah keys', () => {
+  test('has exactly 105 cumulative and 88 new-ayah keys (US-18)', () => {
     const keys = extractMapKeys(audioMapSource);
-    const ayahKeys = keys.filter((k) => !k.endsWith('-intro'));
-    expect(ayahKeys).toHaveLength(105);
+    expect(keys.filter((k) => /-\d+$/.test(k))).toHaveLength(105);
+    expect(keys.filter((k) => k.endsWith('-new'))).toHaveLength(88);
+    expect(keys.filter((k) => k.endsWith('-1-new'))).toHaveLength(0);
   });
 
   test('1-fatiha has intro key', () => {
@@ -221,9 +222,9 @@ describe('AC-7.2 — V2 key naming convention', () => {
     audioMapSource = fs.readFileSync(AUDIO_MAP_PATH, 'utf8');
   });
 
-  test('assets/audio/ contains exactly 122 .mp3 files', () => {
+  test('assets/audio/ contains exactly 210 .mp3 files', () => {
     const files = listAudioFiles();
-    expect(files).toHaveLength(122);
+    expect(files).toHaveLength(210);
   });
 
   test('every audio file in assets/audio/ has a map key', () => {

@@ -20,13 +20,21 @@
 | `done` | Implementation verified against all ACs and DoD; story complete |
 | `blocked` | Cannot complete validation — see reason in Tester Notes |
 
-## Project Status: LIVE ON THE APP STORE — Sprint 7 in review
+## Project Status: LIVE ON THE APP STORE — Sprints 7 and 8 in review
 
 **MVP complete (6 stories, Sprints 1-4).** V2 complete (5 stories, Sprints 5-6). The app is live in the stores.
 **Sprint 7 (prayer experience) is in review** on branch `feature/US-12-14-prayer-improvements`. See `/scrum-master/sprint7.md`.
 
-**Current Sprint:** Sprint 7 (review)
+**Sprint 8 (new-ayah tracks, audio repair) is in review.** See `/scrum-master/sprint8.md`.
+
+**Current Sprint:** Sprint 8 (review)
 **Active PRD:** `/scrum-master/v2_prd.md` (prayer-time sections superseded by Sprint 7: on-device calculation replaces the Aladhan API)
+
+### Sprint 8 Story Summary
+
+| ID | Story | Status | Notes |
+|----|-------|--------|-------|
+| US-18 | New-ayah tracks and audio repair | `review` | 88 new tracks (210 in all); all ayah audio rebuilt with shorter silence, repaired faults and restored treble; needs a listening check by the owner |
 
 ### Sprint 7 Story Summary
 

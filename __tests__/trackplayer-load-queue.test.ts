@@ -164,8 +164,8 @@ describe('AC-5.2 — services/trackQueue.ts queue behaviour', () => {
   });
 
   test('track title includes surah nameEnglish and aya number (AC-6.2: lock screen metadata)', () => {
-    // Title format is "${surah.nameEnglish}, Ayah ${i + 1}" so lock screen shows surah name.
-    expect(trackQueueSource).toMatch(/title\s*:\s*`\$\{surah\.nameEnglish\}.*Aya.*\$\{i \+ 1\}/);
+    // Title format is "${surah.nameEnglish}, ${label}" (label from data/trackList.ts) so lock screen shows surah name.
+    expect(trackQueueSource).toMatch(/title\s*:\s*`\$\{surah\.nameEnglish\}, \$\{label\}`/);
   });
 
   test('track artist is the reciter', () => {
@@ -279,34 +279,36 @@ describe('AC-5.2 — Behavioral: loadSurahQueue clears queue before loading new 
   });
 
   // AC-7.1: 1-fatiha has 7 ayahs + 1 intro = 8 totalTracks
-  test('add() is called with 8 tracks for 1-fatiha (totalTracks = 8: 7 ayahs + intro)', async () => {
+  test('add() is called with 14 tracks for 1-fatiha (7 ayahs x 2)', async () => {
     // eslint-disable-next-line @typescript-eslint/no-require-imports
     const { loadSurahQueue } = require('../services/trackQueue') as typeof import('../services/trackQueue');
     await loadSurahQueue('1-fatiha');
     expect(mockAdd).toHaveBeenCalledTimes(1);
     const tracks = mockAdd.mock.calls[0][0] as { title: string; artist: string }[];
-    expect(tracks).toHaveLength(8);
+    expect(tracks).toHaveLength(14);
   });
 
-  // AC-7.1: 112-ikhlas has 4 ayahs + 1 intro = 5 totalTracks
-  test('add() is called with 5 tracks for 112-ikhlas (totalTracks = 5: 4 ayahs + intro)', async () => {
+  // AC-7.1: 112-ikhlas has 4 ayahs = 8 totalTracks (US-18)
+  test('add() is called with 8 tracks for 112-ikhlas (4 ayahs x 2)', async () => {
     // eslint-disable-next-line @typescript-eslint/no-require-imports
     const { loadSurahQueue } = require('../services/trackQueue') as typeof import('../services/trackQueue');
     await loadSurahQueue('112-ikhlas');
     expect(mockAdd).toHaveBeenCalledTimes(1);
     const tracks = mockAdd.mock.calls[0][0] as { title: string }[];
-    expect(tracks).toHaveLength(5);
+    expect(tracks).toHaveLength(8);
   });
 
   // AC-7.1: first track is Intro, then Aya 1..N
-  test('track titles for 112-ikhlas: first is the Introduction, then Ayah 1 through Ayah 4 (AC-6.2: surah name + aya)', async () => {
+  test('track titles for 112-ikhlas: first is the Introduction, then Ayah 1 through Ayahs 1 to 4 (AC-6.2: surah name + aya)', async () => {
     // eslint-disable-next-line @typescript-eslint/no-require-imports
     const { loadSurahQueue } = require('../services/trackQueue') as typeof import('../services/trackQueue');
     await loadSurahQueue('112-ikhlas');
     const tracks = mockAdd.mock.calls[0][0] as { title: string }[];
     expect(tracks[0].title).toBe('Al-Ikhlas, Introduction');
     expect(tracks[1].title).toBe('Al-Ikhlas, Ayah 1');
-    expect(tracks[4].title).toBe('Al-Ikhlas, Ayah 4');
+    expect(tracks[2].title).toBe('Al-Ikhlas, Ayah 2');
+    expect(tracks[3].title).toBe('Al-Ikhlas, Ayahs 1 to 2');
+    expect(tracks[7].title).toBe('Al-Ikhlas, Ayahs 1 to 4');
   });
 
   test('all tracks have the reciter as artist', async () => {
@@ -334,8 +336,8 @@ describe('AC-5.2 — Behavioral: loadSurahQueue clears queue before loading new 
     expect(mockAdd).toHaveBeenCalledTimes(2);
     const firstCallTracks = mockAdd.mock.calls[0][0] as { id: string }[];
     const secondCallTracks = mockAdd.mock.calls[1][0] as { id: string }[];
-    expect(firstCallTracks).toHaveLength(8);
-    expect(secondCallTracks).toHaveLength(5);
+    expect(firstCallTracks).toHaveLength(14);
+    expect(secondCallTracks).toHaveLength(8);
     firstCallTracks.forEach((t) => expect(t.id).toMatch(/^1-fatiha-/));
     secondCallTracks.forEach((t) => expect(t.id).toMatch(/^112-ikhlas-/));
   });

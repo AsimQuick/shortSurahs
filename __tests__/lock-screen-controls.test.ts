@@ -55,17 +55,17 @@ describe('AC-6.2 — Lock screen title: surah name and aya number', () => {
     expect(trackQueueSource).toMatch(/title\s*:\s*`\$\{surah\.nameEnglish\}/);
   });
 
-  test('track title includes aya number via i + 1 (aya identification on lock screen)', () => {
+  test('track title includes the ayah label from data/trackList.ts (aya identification on lock screen)', () => {
     // Title must contain "Aya" and the 1-based index so the lock screen
     // shows which aya is playing (e.g. "Aya 3").
-    expect(trackQueueSource).toMatch(/Aya.*\$\{i \+ 1\}/);
+    expect(trackQueueSource).toMatch(/\$\{label\}/);
   });
 
   test('track title format: surah name comes before aya number', () => {
     // The surah name must precede the aya number in the title template,
     // matching the expected "Al-Fatiha, Ayah 1" display format.
     expect(trackQueueSource).toMatch(
-      /title\s*:\s*`\$\{surah\.nameEnglish\}[\s\S]*?Aya[\s\S]*?\$\{i \+ 1\}/
+      /title\s*:\s*`\$\{surah\.nameEnglish\}, \$\{label\}`/
     );
   });
 
@@ -235,15 +235,15 @@ describe('AC-6.2 — Behavioural: lock screen title format at runtime', () => {
     expect(tracks[1].title).toBe('Al-Fatiha, Ayah 1');
   });
 
-  test('1-fatiha last track title is "Al-Fatiha, Ayah 7" (index 7)', async () => {
+  test('1-fatiha last track title is "Al-Fatiha, Ayahs 1 to 7" (index 13)', async () => {
     // eslint-disable-next-line @typescript-eslint/no-require-imports
     const { loadSurahQueue } = require('../services/trackQueue') as typeof import('../services/trackQueue');
     await loadSurahQueue('1-fatiha');
     const tracks = mockAdd.mock.calls[0][0] as { title: string }[];
-    expect(tracks[7].title).toBe('Al-Fatiha, Ayah 7');
+    expect(tracks[13].title).toBe('Al-Fatiha, Ayahs 1 to 7');
   });
 
-  // 112-ikhlas: 4 ayahs + intro = 5 tracks; index 0=Intro, 1=Aya1, ..., 4=Aya4
+  // 112-ikhlas: 4 ayahs = 8 tracks; index 0=Intro, 1=Ayah 1, ..., 7=Ayahs 1 to 4
   test('112-ikhlas first ayah track title is "Al-Ikhlas, Ayah 1" (index 1)', async () => {
     // eslint-disable-next-line @typescript-eslint/no-require-imports
     const { loadSurahQueue } = require('../services/trackQueue') as typeof import('../services/trackQueue');
@@ -252,12 +252,12 @@ describe('AC-6.2 — Behavioural: lock screen title format at runtime', () => {
     expect(tracks[1].title).toBe('Al-Ikhlas, Ayah 1');
   });
 
-  test('112-ikhlas last track title is "Al-Ikhlas, Ayah 4" (index 4)', async () => {
+  test('112-ikhlas last track title is "Al-Ikhlas, Ayahs 1 to 4" (index 7)', async () => {
     // eslint-disable-next-line @typescript-eslint/no-require-imports
     const { loadSurahQueue } = require('../services/trackQueue') as typeof import('../services/trackQueue');
     await loadSurahQueue('112-ikhlas');
     const tracks = mockAdd.mock.calls[0][0] as { title: string }[];
-    expect(tracks[4].title).toBe('Al-Ikhlas, Ayah 4');
+    expect(tracks[7].title).toBe('Al-Ikhlas, Ayahs 1 to 4');
   });
 
   // 113-falaq: 5 ayahs + intro = 6 tracks; index 1 = Aya 1
@@ -278,12 +278,12 @@ describe('AC-6.2 — Behavioural: lock screen title format at runtime', () => {
     expect(tracks[1].title).toBe('An-Nas, Ayah 1');
   });
 
-  test('114-nas last track title is "An-Nas, Ayah 6" (index 6)', async () => {
+  test('114-nas last track title is "An-Nas, Ayahs 1 to 6" (index 11)', async () => {
     // eslint-disable-next-line @typescript-eslint/no-require-imports
     const { loadSurahQueue } = require('../services/trackQueue') as typeof import('../services/trackQueue');
     await loadSurahQueue('114-nas');
     const tracks = mockAdd.mock.calls[0][0] as { title: string }[];
-    expect(tracks[6].title).toBe('An-Nas, Ayah 6');
+    expect(tracks[11].title).toBe('An-Nas, Ayahs 1 to 6');
   });
 
   test('all 1-fatiha tracks have artwork set (cover art appears on lock screen)', async () => {

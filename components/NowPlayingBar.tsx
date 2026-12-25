@@ -26,7 +26,7 @@
  *              Track text (Sprint 7, US-12): two lines, like a music app's title
  *              and artist, instead of "Al-Ikhlas · Ayah 2 of 4" on one line:
  *                Al-Ikhlas            (Outfit Medium 15, cream)
- *                Ayah 2 of 4          (Outfit Regular 13, muted)
+ *                Ayahs 1 to 2         (Outfit Regular 13, muted)
  *              The intro track shows "Introduction".
  *
  *              Forbidden (enforced here):
@@ -64,6 +64,7 @@ import Svg, {
 } from 'react-native-svg';
 import { usePlayerStore } from '@/store/playerStore';
 import { getSurahs } from '@/data/dataUtils';
+import { getTrackPart } from '@/data/trackList';
 import { isSurahQueued, loadSurahQueue, togglePlayPause } from '@/services/trackQueue';
 import { colors } from '@/components/theme/colors';
 import { useReduceMotion } from '@/components/theme/animations';
@@ -268,17 +269,11 @@ export default function NowPlayingBar() {
   if (!currentSurahId || !surah) return null;
 
   // ── Derived display values ─────────────────────────────────────────────────
-  const isIntro = currentTrackIndex === 0;
-
-  // Second line under the surah name: "Introduction" or "Ayah 2 of 4"
-  const trackLabel = isIntro
-    ? 'Introduction'
-    : `Ayah ${currentTrackIndex} of ${surah.ayahCount}`;
+  // Second line under the surah name: "Introduction", "Ayah 2" or "Ayahs 1 to 2"
+  const trackLabel = getTrackPart(surah.ayahCount, currentTrackIndex).label;
 
   // Accessibility label for the tappable bar area
-  const barAccessibilityLabel = isIntro
-    ? `Now playing: ${surah.nameEnglish}, Introduction. Tap to open player.`
-    : `Now playing: ${surah.nameEnglish}, Ayah ${currentTrackIndex} of ${surah.ayahCount}. Tap to open player.`;
+  const barAccessibilityLabel = `Now playing: ${surah.nameEnglish}, ${trackLabel}. Tap to open player.`;
 
   // Compact horizontal padding on narrow screens (< 375px)
   const horizontalPad = screenWidth < 375 ? 12 : 16;
@@ -377,7 +372,7 @@ export default function NowPlayingBar() {
           {/*
             Track text, two lines, left-aligned:
               surah name (Outfit Medium 15px, cream)
-              "Introduction" or "Ayah N of M" (Outfit Regular 13px, muted)
+              "Introduction", "Ayah 2" or "Ayahs 1 to 2" (Outfit Regular 13px, muted)
             Each line truncates with an ellipsis on overflow.
           */}
           <View style={styles.trackText} accessibilityElementsHidden={true}>

@@ -335,14 +335,14 @@ describe('AC-5.8 — Behavioral: loadSurahQueue with missing audio assets', () =
     mockPlay.mockClear();
   });
 
-  test('loadSurahQueue skips the missing track and adds only 7 tracks for fatiha (8 - 1 missing)', async () => {
+  test('loadSurahQueue skips the missing track and adds only 13 tracks for fatiha (14 - 1 missing)', async () => {
     // eslint-disable-next-line @typescript-eslint/no-require-imports
     const { loadSurahQueue } = require('../services/trackQueue') as typeof import('../services/trackQueue');
     await loadSurahQueue('1-fatiha');
     expect(mockAdd).toHaveBeenCalledTimes(1);
     const tracks = mockAdd.mock.calls[0][0] as { id: string }[];
-    // V2: 1 intro + 7 ayahs = 8 total, minus 1 missing ayah 2 = 7
-    expect(tracks).toHaveLength(7);
+    // 7 ayahs x 2 = 14 total, minus the missing 1-fatiha-2
+    expect(tracks).toHaveLength(13);
   });
 
   test('loadSurahQueue skips track with missing audio: 1-fatiha-2 not in added tracks', async () => {

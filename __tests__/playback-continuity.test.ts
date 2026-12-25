@@ -108,7 +108,7 @@ describe('US-15 — lock screen and car display', () => {
 
   test('player screen says "Introduction" and "7 ayahs, Meccan"', () => {
     const src = read('app', 'player', '[surahId].tsx');
-    expect(src).toContain("'Introduction'");
+    expect(read('data', 'trackList.ts')).toContain("label: 'Introduction'");
     expect(src).toContain('{surah.ayahCount} ayahs, {surah.revelationType}');
     expect(src).not.toMatch(/\{surah\.ayahCount\} Ayahs · /);
   });

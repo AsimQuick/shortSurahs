@@ -18,6 +18,7 @@
  * @sprint Sprint 5 — US-7 AC-7.4
  */
 
+import { getTrackPart } from '../data/trackList';
 import * as fs from 'fs';
 import * as path from 'path';
 
@@ -103,22 +104,18 @@ describe('AC-7.4 — app/player/[surahId].tsx: event handler for auto-advance', 
 });
 
 describe('AC-7.4 — app/player/[surahId].tsx: "Intro" label for track index 0', () => {
-  test('trackLabel is defined and shows "Intro" for index 0', () => {
-    // Sprint 7: "Introduction" (matches the mini player)
-    expect(playerSource).toMatch(/currentTrackIndex\s*===\s*0\s*\?\s*'Introduction'/);
+  test('trackLabel comes from data/trackList.ts for the current track', () => {
+    expect(playerSource).toMatch(/label:\s*trackLabel\s*\}\s*=\s*getTrackPart\(ayahCount, currentTrackIndex\)/);
   });
 
-  test('trackLabel shows "Aya ${currentTrackIndex}" for index > 0', () => {
-    // Aya label uses currentTrackIndex directly (index 1 = Aya 1, index 2 = Aya 2, etc.)
-    expect(playerSource).toMatch(/Aya.*\$\{currentTrackIndex\}/);
+  test('index 0 is "Introduction"; later tracks name their ayahs', () => {
+    expect(getTrackPart(7, 0).label).toBe('Introduction');
+    expect(getTrackPart(7, 4).label).toBe('Ayah 3');
+    expect(getTrackPart(7, 5).label).toBe('Ayahs 1 to 3');
   });
 
   test('trackLabel variable is rendered in the JSX aya indicator', () => {
     expect(playerSource).toMatch(/\{trackLabel\}/);
-  });
-
-  test('"Intro" string literal appears in the track label expression', () => {
-    expect(playerSource).toContain("'Introduction'");
   });
 
   test('aya indicator does NOT hardcode "Aya 1" (must be dynamic)', () => {

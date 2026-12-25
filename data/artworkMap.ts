@@ -180,9 +180,12 @@ const artworkMap: Record<string, number> = {
  * key and track part. Builds the flat lookup key as `${transliterationKey}-${trackPart}`.
  *
  * @param transliterationKey - The surah transliteration key (e.g. "1-fatiha", "112-ikhlas")
- * @param trackPart          - "intro" for the intro track, or a digit string for an ayah (e.g. "1", "7")
+ * @param trackPart          - "intro" for the intro track, a digit string for an ayah (e.g. "1", "7"),
+ *                             or "7-new" for the track with ayah 7 alone
  * @returns A bundled image asset number (require() result), or undefined if not found.
  */
 export function getArtwork(transliterationKey: string, trackPart: string): number | undefined {
-  return artworkMap[`${transliterationKey}-${trackPart}`];
+  // A "new ayah" track shares the picture of the ayah it teaches (US-18).
+  const imagePart = trackPart.replace(/-new$/, '');
+  return artworkMap[`${transliterationKey}-${imagePart}`];
 }
